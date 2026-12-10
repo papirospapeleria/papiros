@@ -566,6 +566,15 @@ section[aria-label="Próximamente"],section[aria-label="Para qué sirve"]{backgr
 .pp-xmas-card-desc{font-size:14px;line-height:1.6;color:var(--ink-mute);flex:1}
 .pp-xmas-card-btn{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;padding:11px 20px;border-radius:100px;background:var(--accent,var(--orange));color:#fff;font-size:13px;font-weight:700;transition:transform .2s,opacity .2s}
 .pp-xmas-card-btn:hover{transform:translateY(-2px);opacity:.92}
+/* Novenazo: banner de campaña (quitar en enero) */
+.pp-novenazo{display:grid;grid-template-columns:auto 1fr auto;gap:22px;align-items:center;margin-top:24px;padding:22px 26px;border-radius:var(--r-lg);background:linear-gradient(120deg,#C8102E,#F05A00);color:#fff;position:relative;z-index:1;box-shadow:0 14px 36px rgba(200,16,46,.22);transition:transform .25s var(--ease),box-shadow .25s}
+.pp-novenazo:hover{transform:translateY(-3px);box-shadow:0 18px 42px rgba(200,16,46,.3)}
+.pp-novenazo img{width:96px;height:96px;object-fit:contain;filter:drop-shadow(0 4px 0 rgba(0,0,0,.2))}
+.pp-novenazo-title{font-family:var(--f-display);font-size:clamp(22px,3vw,30px);font-weight:700;line-height:1.1;margin:0}
+.pp-novenazo-desc{margin:6px 0 0;font-size:14.5px;line-height:1.55;opacity:.95}
+.pp-novenazo-btn{display:inline-flex;align-items:center;gap:6px;padding:13px 22px;border-radius:100px;background:#FFB800;color:#2a160b;font-weight:800;font-size:14px;white-space:nowrap;transition:transform .2s}
+.pp-novenazo:hover .pp-novenazo-btn{transform:translateY(-2px)}
+@media(max-width:700px){.pp-novenazo{grid-template-columns:1fr;text-align:center;justify-items:center}}
 .pp-xmas-budget{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px;margin-top:32px;position:relative;z-index:1}
 .pp-xmas-budget-label{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-mute);margin-right:4px}
 .pp-xmas-chip{padding:9px 18px;border-radius:100px;border:1.5px solid rgba(31,107,58,.3);background:var(--white);color:var(--xmas-green);font-size:13px;font-weight:600;transition:background .2s,color .2s,border-color .2s}
@@ -665,6 +674,7 @@ section[aria-label="Próximamente"],section[aria-label="Para qué sirve"]{backgr
       <li><a href="#catalogo">Catálogo</a></li>
       <li><a href="#pp-domicilios">Domicilios</a></li>
       <li><a href="#pp-contacto">Contacto</a></li>
+      <li><a href="novenazo/">🎁 Novenazo</a></li>
     </ul>
     <div class="pp-nav-right">
       <button class="pp-nav-like" id="pp-like-btn" aria-label="Ver mis favoritos" title="Mis favoritos">
@@ -702,6 +712,7 @@ section[aria-label="Próximamente"],section[aria-label="Para qué sirve"]{backgr
   <a href="#catalogo" onclick="closeMobileMenu()">Catálogo</a>
   <a href="#pp-domicilios" onclick="closeMobileMenu()">Domicilios</a>
   <a href="#pp-contacto" onclick="closeMobileMenu()">Contacto</a>
+  <a href="novenazo/">🎁 El Novenazo</a>
   <a href="https://wa.me/573188682376" target="_blank" rel="noopener" style="margin-top:8px;background:var(--green-wa);color:#fff;text-align:center;border-radius:100px;padding:13px 20px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px"><img src="assets/icon-whatsapp.png" alt="" style="width:20px;height:20px;border-radius:50%"> WhatsApp</a>
   <div style="display:flex;gap:10px;justify-content:center;margin-top:14px">
     <a href="https://www.facebook.com/papiros.papeleria.2025?locale=es_LA" target="_blank" rel="noopener" aria-label="Facebook" style="width:42px;height:42px;border-radius:50%;overflow:hidden;border:1.5px solid var(--line)"><img src="assets/icon-facebook.jpg" alt="Facebook" style="width:100%;height:100%;object-fit:cover"></a>
@@ -893,6 +904,14 @@ section[aria-label="Próximamente"],section[aria-label="Para qué sirve"]{backgr
         <a href="https://wa.me/573188682376?text=Hola%20Papiros%2C%20quiero%20hacer%20un%20pedido%20de%20Navidad%20%F0%9F%8E%84" target="_blank" rel="noopener noreferrer" class="pp-xmas-card-btn">💬 Pedir por WhatsApp</a>
       </div>
     </div>
+    <a href="novenazo/" class="pp-novenazo" data-reveal>
+      <img src="novenazo/picto-navidad.png" alt="" width="96" height="96" loading="lazy">
+      <div>
+        <p class="pp-novenazo-title">¡Juega El Novenazo! 🎁</p>
+        <p class="pp-novenazo-desc">Abre cada noche de novena una sorpresa con descuento y raspa tu tarjetón digital: si sale Picto con el pulgar arriba, te llevas un kit de novenas.</p>
+      </div>
+      <span class="pp-novenazo-btn">Jugar ahora →</span>
+    </a>
     <div class="pp-xmas-budget" data-reveal>
       <span class="pp-xmas-budget-label">Regalos por presupuesto</span>
       <button type="button" class="pp-xmas-chip" onclick="giftBudget(null,15000)">Hasta $15.000</button>
@@ -1234,6 +1253,7 @@ section[aria-label="Próximamente"],section[aria-label="Para qué sirve"]{backgr
           <li><a href="https://wa.me/573188682376">318 868 2376</a></li>
           <li><a href="mailto:papirospapeleria@gmail.com">papirospapeleria@gmail.com</a></li>
           <li><a href="#pp-contacto">Formulario</a></li>
+          <li><a href="novenazo/">🎁 El Novenazo</a></li>
         </ul>
       </div>
     </div>
