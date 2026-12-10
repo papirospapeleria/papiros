@@ -52,6 +52,12 @@ There's no payment processor or cart integration. Visitors reach out via WhatsAp
 
 The site links out to third-party delivery platforms (Rappi, DiDi Food, Mercado Libre) and WhatsApp — these are plain `<a>` links to external storefronts, not API integrations.
 
+### El Novenazo (Christmas 2026 campaign)
+
+- `novenazo/index.html` is a separate static page (novena advent calendar + digital scratch card), linked from the Navidad section, nav and footer.
+- The scratch card validates codes server-side via `api/novenazo.js` (a Vercel Node function, zero-config). Only codes listed in the Vercel env vars `NOVENAZO_CODIGOS` (all valid codes, comma-separated) and `NOVENAZO_GANADORES` (winning codes) are accepted; the server returns the cell results.
+- **The repo is public: never commit codes.** The source list lives in the local, git-ignored `privado/` folder (`codigos.json`/`codigos.csv`, `tarjetones.csv` delivery log). When the list changes, update both env vars in Vercel (production) and redeploy.
+
 ## Git workflow
 
 Every change made in this repo should be committed and pushed to `origin/main` right away (this repo has no branches/PR workflow — Vercel deploys straight from `main`). Don't leave changes uncommitted/unpushed at the end of a task unless the user says otherwise.

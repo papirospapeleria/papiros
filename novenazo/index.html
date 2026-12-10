@@ -194,7 +194,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--ye);outline-off
    <h2>Si sale un Picto triste, no hay premio</h2>
    <p>Por compras desde $50.000 en Papiros recibes un código. Con él juegas una sola vez: si todas las casillas muestran a Picto con el pulgar arriba, te llevas un kit de novenas.</p>
    <form class="gate" id="gate" autocomplete="off">
-    <div class="row"><label>Código del tarjetón<input id="gCode" placeholder="Ej. NZ-4821" required maxlength="12"></label><label>Tu celular<input id="gTel" inputmode="tel" placeholder="300 123 4567" required maxlength="15"></label></div>
+    <div class="row"><label>Código del tarjetón<input id="gCode" placeholder="Ej. NZ-A7K2P" required maxlength="12" autocapitalize="characters"></label><label>Tu celular<input id="gTel" inputmode="tel" placeholder="300 123 4567" required maxlength="15"></label></div>
     <label class="acc"><input type="checkbox" id="gOk" required> Acepto las reglas del juego: un solo intento por persona y por código.</label>
     <button class="cbtn" type="submit" id="gBtn">Jugar mi tarjetón</button>
     <div class="msg" id="gMsg" aria-live="polite"></div>
@@ -255,11 +255,10 @@ $('#doors').onclick=e=>{
 };
 render();
 
-/* raspa y gana: el resultado sale del código, así que repetir el código no cambia nada */
-const N=4,PCT=5;
-const hash=s=>{let h=2166136261;for(const c of s){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0};
-const resultado=c=>{const h=hash('papiros-novenazo-2026|'+c);const win=h%100<PCT;const r=Array(N).fill(true);if(!win){const a=(h>>>8)%N;r[a]=false;if((h>>>12)%3===0)r[(a+1+((h>>>16)%(N-1)))%N]=false}return r};
-const norm=s=>s.toUpperCase().replace(/\s+/g,'');
+/* raspa y gana: el servidor (/api/novenazo) dice si el código existe y qué casillas trae.
+   Solo valen los códigos cargados en Vercel; repetir un código muestra siempre el mismo resultado. */
+const N=4;
+const norm=s=>{let c=s.toUpperCase().replace(/[^A-Z0-9-]/g,'');if(/^NZ[A-Z0-9]{5}$/.test(c))c='NZ-'+c.slice(2);return c};
 const telN=s=>s.replace(/\D/g,'');
 let res=[],hechas=0,cvs=[],jugada=null;
 const UP='<img src="picto-navidad.png" alt="Picto con pulgar arriba"><svg class="thumb" viewBox="58 52 46 72" aria-hidden="true"><circle cx="81" cy="90" r="23" fill="#FFB800" stroke="#2a160b" stroke-width="2"/><path d="M66 92 q12 -4 11 -20 q0 -6 5 -6 q5 1 3 11 l-1 7 h8 q6 0 5 7 l-2 10 q-2 6 -8 6 h-21 z" fill="#fff" stroke="#2a160b" stroke-width="2.5"/></svg><span>¡Bien!</span>';
@@ -297,23 +296,34 @@ const reveal=cv=>{
 };
 const activar=j=>{
  jugada=j;$('#ticket').classList.remove('locked-t');$('#serial').textContent='Tarjetón '+j.code;
- draw(resultado(j.code),j.vistas);
+ draw(j.r,j.vistas);
  $('#gCode').value=j.code;$('#gTel').value=j.tel;[...$('#gate').elements].forEach(x=>x.disabled=true);
  $('#gBtn').textContent='Ya jugaste tu tarjetón';
  $('#gMsg').style.color='var(--mut)';$('#gMsg').textContent='Cada participante juega una sola vez. Guarda tu código para reclamar el premio.';
  mensaje();
 };
-$('#gate').onsubmit=e=>{
- e.preventDefault();const m=$('#gMsg');const c=norm($('#gCode').value),t=telN($('#gTel').value);
- if(!/^[A-Z0-9-]{4,12}$/.test(c)){m.textContent='Revisa el código: está impreso en tu tarjetón o en la factura.';return}
+let enviando=false;
+$('#gate').onsubmit=async e=>{
+ e.preventDefault();if(enviando)return;const m=$('#gMsg'),btn=$('#gBtn');const c=norm($('#gCode').value),t=telN($('#gTel').value);
+ m.style.color='';
+ if(!/^NZ-[A-Z0-9]{5}$/.test(c)){m.textContent='Revisa el código: tiene la forma NZ-XXXXX y está impreso en tu tarjetón.';return}
  if(t.length<7){m.textContent='Escribe un número de celular válido.';return}
+ if(!$('#gOk').checked){m.textContent='Acepta las reglas del juego para continuar.';return}
  const usados=ls.get('novenazo-pub-tels',[]);
  if(usados.includes(t)){m.textContent='Este celular ya participó. Solo se juega una vez por persona.';return}
+ enviando=true;btn.disabled=true;btn.textContent='Verificando tu código…';m.textContent='';
+ let data=null,status=0;
+ try{const r=await fetch('/api/novenazo',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({codigo:c})});status=r.status;data=await r.json().catch(()=>null)}catch(err){status=0}
+ enviando=false;btn.disabled=false;btn.textContent='Jugar mi tarjetón';
+ if(status===404){m.textContent='Este código no es válido. Revisa que esté bien escrito tal como aparece en tu tarjetón.';return}
+ if(status!==200||!data||!data.valido||!Array.isArray(data.casillas)){m.textContent='No pudimos verificar tu código en este momento. Intenta de nuevo en unos minutos.';return}
  ls.set('novenazo-pub-tels',[...usados,t]);
- const j={code:c,tel:t,vistas:Array(N).fill(false),fecha:Date.now()};ls.set('novenazo-pub-jugada',j);activar(j);
+ const j={code:data.codigo,tel:t,r:data.casillas,vistas:Array(N).fill(false),fecha:Date.now()};ls.set('novenazo-pub-jugada',j);activar(j);
 };
+/* Las jugadas guardadas por la versión anterior (sin verificar en el servidor) se descartan. */
 const prev=ls.get('novenazo-pub-jugada',null);
-if(prev&&prev.code)activar(prev);else draw(Array(N).fill(null));
+if(prev&&prev.code&&Array.isArray(prev.r))activar(prev);
+else{if(prev)ls.set('novenazo-pub-jugada',null);draw(Array(N).fill(null))}
 const ro=new ResizeObserver(fitAll);ro.observe($('#cells'));
 route();
 
