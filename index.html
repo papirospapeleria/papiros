@@ -548,6 +548,25 @@ section[aria-label="Próximamente"],section[aria-label="Para qué sirve"]{backgr
 .pp-snow-toggle:hover{transform:scale(1.08)}
 .pp-snow-toggle[aria-pressed="false"]{opacity:.55}
 
+/* Botón flotante de Picto: invita a El Novenazo */
+.pp-novenazo-fab{position:fixed;left:20px;bottom:84px;z-index:500;display:flex;align-items:center;gap:4px;padding:8px 18px 8px 76px;min-height:58px;border-radius:99px;background:linear-gradient(135deg,var(--xmas-red),var(--orange));color:#fff;text-decoration:none;box-shadow:0 10px 26px rgba(200,16,46,.38);border:3px solid #fff;transition:transform .2s var(--ease),box-shadow .2s;animation:ppNovFabIn .7s cubic-bezier(.22,1,.36,1) 1.2s both}
+.pp-novenazo-fab:hover,.pp-novenazo-fab:focus-visible{transform:translateY(-3px) scale(1.03);box-shadow:0 14px 32px rgba(200,16,46,.5)}
+.pp-novenazo-fab img{position:absolute;left:-10px;bottom:-6px;width:92px;height:92px;object-fit:contain;filter:drop-shadow(0 4px 8px rgba(0,0,0,.25));transform-origin:50% 90%;animation:ppNovFabWave 2.6s ease-in-out 2s infinite}
+.pp-novenazo-fab-txt{display:flex;flex-direction:column;line-height:1.15}
+.pp-novenazo-fab-txt strong{font-size:16px;font-weight:800}
+.pp-novenazo-fab-txt small{font-size:12px;font-weight:600;opacity:.92}
+.pp-novenazo-fab-badge{position:absolute;top:-10px;right:-6px;background:var(--xmas-gold);color:var(--ink);font-size:11px;font-weight:800;padding:3px 8px;border-radius:99px;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+@keyframes ppNovFabIn{from{opacity:0;transform:translateY(30px) scale(.8)}to{opacity:1;transform:none}}
+@keyframes ppNovFabWave{0%,70%,100%{transform:rotate(0)}76%{transform:rotate(-8deg)}82%{transform:rotate(6deg)}88%{transform:rotate(-4deg)}94%{transform:rotate(2deg)}}
+@media(max-width:640px){
+  .pp-novenazo-fab{left:12px;bottom:76px;padding:6px 14px 6px 62px;min-height:50px}
+  .pp-novenazo-fab img{width:76px;height:76px;left:-8px}
+  .pp-novenazo-fab-txt strong{font-size:14px}
+  .pp-novenazo-fab-txt small{font-size:11px}
+}
+@media(prefers-reduced-motion:reduce){.pp-novenazo-fab,.pp-novenazo-fab img{animation:none}}
+
+
 /* Hero */
 .pp-hero-xmas-note{display:inline-flex;align-items:center;gap:8px;margin-top:22px;padding:8px 16px;border-radius:100px;background:var(--white);border:1px dashed rgba(200,16,46,.35);font-size:12.5px;font-weight:600;color:var(--xmas-red);transition:border-color .2s,transform .2s}
 .pp-hero-xmas-note:hover{border-color:var(--xmas-red);transform:translateY(-2px)}
@@ -655,6 +674,12 @@ section[aria-label="Próximamente"],section[aria-label="Para qué sirve"]{backgr
 </div>
 
 <!-- ═══ WHATSAPP FAB ══════════════════════════ -->
+<a href="novenazo/" class="pp-novenazo-fab" aria-label="Participa en El Novenazo: calendario de descuentos y raspa y gana">
+  <img src="novenazo/picto-navidad.png" alt="" width="92" height="92">
+  <span class="pp-novenazo-fab-txt"><strong>¡Juega El Novenazo!</strong><small>Picto te invita · Raspa y gana 🎁</small></span>
+  <span class="pp-novenazo-fab-badge">16–24 dic</span>
+</a>
+
 <div class="pp-wa-fab" aria-label="Contactar por WhatsApp">
   <span class="pp-wa-tooltip">¡Escríbenos! 🎄</span>
   <a href="https://wa.me/573188682376" target="_blank" rel="noopener noreferrer" class="pp-wa-btn" aria-label="WhatsApp">
