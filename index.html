@@ -1852,11 +1852,14 @@ section[aria-label="Próximamente"],section[aria-label="Para qué sirve"]{backgr
       pill.classList.toggle('active', pill.dataset.pill === cat);
     });
     toggleCatalog(true);
-    var catalogEl = $('#catalogo');
-    if (catalogEl && cat !== 'all') {
+    /* Desplazar directo al primer producto de la sección elegida */
+    var grid = $('#pp-prods-grid');
+    if (grid) {
       setTimeout(function() {
-        catalogEl.scrollIntoView({behavior:'smooth', block:'start'});
-      }, 100);
+        var navEl = $('#pp-nav');
+        var offset = (navEl ? navEl.offsetHeight : 0) + 16;
+        window.scrollTo({top: grid.getBoundingClientRect().top + window.scrollY - offset, behavior:'smooth'});
+      }, 50);
     }
   };
 
