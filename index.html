@@ -1526,7 +1526,25 @@ section[aria-label="Próximamente"],section[aria-label="Para qué sirve"]{backgr
     {id:'sb18',cat:'scrapbooking',name:'Parches bordados de pingüinos y osos polares',img:'assets/scrap-novedad-18.jpg',emoji:'📚'},
     {id:'sb19',cat:'scrapbooking',name:'Stickers de animales del bosque',img:'assets/scrap-novedad-19.jpg',emoji:'📚'},
     {id:'sb20',cat:'scrapbooking',name:'Stickers de gatos bordados',img:'assets/scrap-novedad-20.jpg',emoji:'📚'},
-    {id:'sb21',cat:'scrapbooking',name:'Stickers de osos bordados',img:'assets/scrap-novedad-21.jpg',emoji:'📚'}
+    {id:'sb21',cat:'scrapbooking',name:'Stickers de osos bordados',img:'assets/scrap-novedad-21.jpg',emoji:'📚'},
+    /* ── NAVIDAD 2026 ── */
+    {id:'nv01',cat:'navidad',name:'Copos de nieve decorativos surtidos',img:'assets/navidad-01.jpg',emoji:'🎄'},
+    {id:'nv02',cat:'navidad',name:'Papel regalo navideño y etiquetas para regalo',img:'assets/navidad-02.jpg',emoji:'🎄'},
+    {id:'nv03',cat:'navidad',name:'Faroles de papel casita navideña con velas',img:'assets/navidad-03.jpg',emoji:'🎄'},
+    {id:'nv04',cat:'navidad',name:'Papel regalo kraft navideño',img:'assets/navidad-04.jpg',emoji:'🎄'},
+    {id:'nv05',cat:'navidad',name:'Bolsas de regalo navideñas',img:'assets/navidad-05.jpg',emoji:'🎄'},
+    {id:'nv06',cat:'navidad',name:'Bolsas de regalo navideñas infantiles',img:'assets/navidad-06.jpg',emoji:'🎄'},
+    {id:'nv07',cat:'navidad',name:'Bolsas de regalo Merry Christmas',img:'assets/navidad-07.jpg',emoji:'🎄'},
+    {id:'nv08',cat:'navidad',name:'Etiquetas para regalo Felicidades',img:'assets/navidad-08.jpg',emoji:'🎄'},
+    {id:'nv09',cat:'navidad',name:'Novena de Aguinaldos con villancicos y recetas',img:'assets/navidad-09.jpg',emoji:'🎄'},
+    {id:'nv10',cat:'navidad',name:'Kit de novena: libro, maraca y pandereta',img:'assets/navidad-10.jpg',emoji:'🎄'},
+    {id:'nv11',cat:'navidad',name:'Papel regalo metalizado navideño',img:'assets/navidad-11.jpg',emoji:'🎄'},
+    {id:'nv12',cat:'navidad',name:'Moños metalizados plateados',img:'assets/navidad-12.jpg',emoji:'🎄'},
+    {id:'nv13',cat:'navidad',name:'Servilletas navideñas',img:'assets/navidad-13.jpg',emoji:'🎄'},
+    {id:'nv14',cat:'navidad',name:'Papel corrugado navideño',img:'assets/navidad-14.jpg',emoji:'🎄'},
+    {id:'nv15',cat:'navidad',name:'Tarjetas navideñas surtidas',img:'assets/navidad-15.jpg',emoji:'🎄'},
+    {id:'nv16',cat:'navidad',name:'Papel origami navideño 100 x 70 cm',img:'assets/navidad-16.jpg',emoji:'🎄'},
+    {id:'nv17',cat:'navidad',name:'Velas Prosperidad, Paz, Familia, Felicidad y Salud 14 x 2 cm',img:'assets/navidad-17.jpg',emoji:'🕯️'}
   ];
 
   /* ── Favorites ("Me gusta") ── */
@@ -1709,10 +1727,10 @@ section[aria-label="Próximamente"],section[aria-label="Para qué sirve"]{backgr
 
   function getFilteredProducts() {
     var hasBudget = catalogState.min != null || catalogState.max != null;
-    return PRODUCTS.filter(function(p) {
+    var list = PRODUCTS.filter(function(p) {
       if (catalogState.onlyLiked && !isLiked(p.id)) return false;
       if (catalogState.cat === 'navidad') {
-        if (!XMAS_IDS[p.id]) return false;
+        if (p.cat !== 'navidad' && !XMAS_IDS[p.id]) return false;
         if (hasBudget && !p.price) return false;
       } else if (catalogState.cat !== 'all' && p.cat !== catalogState.cat) return false;
       if (catalogState.min != null && p.price < catalogState.min) return false;
@@ -1720,6 +1738,13 @@ section[aria-label="Próximamente"],section[aria-label="Para qué sirve"]{backgr
       if (catalogState.query && !fuzzyMatch(p.name, catalogState.query)) return false;
       return true;
     });
+    if (catalogState.cat === 'navidad') {
+      /* Productos propios de Navidad primero, luego los sugeridos */
+      var own = list.filter(function(p) { return p.cat === 'navidad'; });
+      var rest = list.filter(function(p) { return p.cat !== 'navidad'; });
+      list = own.concat(rest);
+    }
+    return list;
   }
 
   function renderCatalog() {
@@ -1741,7 +1766,7 @@ section[aria-label="Próximamente"],section[aria-label="Para qué sirve"]{backgr
         '<div class="pp-prod-img" onclick="ppOpenLightbox(\'' + prod.id + '\')">' +
           '<img src="' + escHTML(prod.img) + '" alt="' + escHTML(prod.name) + '" loading="lazy" decoding="async" onerror="this.parentNode.innerHTML=\'<div class=pp-prod-ph>' + prod.emoji + '</div>\'">' +
           '<span class="pp-prod-badge pp-badge-' + escHTML(prod.cat) + '">' + catLabel(prod.cat) + '</span>' +
-          (XMAS_IDS[prod.id] ? '<span class="pp-prod-gift">🎄 Navidad</span>' : '') +
+          (XMAS_IDS[prod.id] && prod.cat !== 'navidad' ? '<span class="pp-prod-gift">🎄 Navidad</span>' : '') +
           '<button class="pp-prod-like' + (isLiked(prod.id) ? ' liked' : '') + '" onclick="event.stopPropagation();ppToggleLike(\'' + prod.id + '\',this)" aria-label="Me gusta ' + escHTML(prod.name) + '">' +
             '<img src="assets/like-icon.jpg" alt="">' +
           '</button>' +
@@ -1756,7 +1781,7 @@ section[aria-label="Próximamente"],section[aria-label="Para qué sirve"]{backgr
   }
 
   function catLabel(cat) {
-    var labels = {papeleria:'📎 Papelería',tecnologia:'📱 Tecnología',miscelanea:'🎨 Miscelánea',fiesta:'🎉 Fiesta',scrapbooking:'📚 Scrapbooking',arte:'🎨 Arte'};
+    var labels = {papeleria:'📎 Papelería',tecnologia:'📱 Tecnología',miscelanea:'🎨 Miscelánea',fiesta:'🎉 Fiesta',scrapbooking:'📚 Scrapbooking',arte:'🎨 Arte',navidad:'🎄 Navidad'};
     return labels[cat] || cat;
   }
 
