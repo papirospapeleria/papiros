@@ -608,7 +608,6 @@ section[aria-label="Próximamente"],section[aria-label="Para qué sirve"]{backgr
 .pp-cat-icon-btn.pp-cat-xmas{background:radial-gradient(circle at 35% 30%,#e23a4f 0%,var(--xmas-red) 55%,#8e0b20 100%);color:#fff;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;font-size:52px;line-height:1}
 .pp-cat-icon-btn.pp-cat-xmas span{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
 .pp-cat-icon-btn.pp-cat-xmas.active{border-color:var(--xmas-gold);box-shadow:0 0 0 3px #fbeec4}
-.pp-prod-gift{position:absolute;bottom:10px;left:10px;padding:4px 9px;border-radius:100px;background:var(--xmas-red);color:#fff;font-size:10px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;box-shadow:0 4px 10px rgba(200,16,46,.3);pointer-events:none}
 
 /* Footer */
 .pp-footer-xmas{font-size:13px;font-weight:600;color:var(--xmas-gold)}
@@ -1716,35 +1715,15 @@ section[aria-label="Próximamente"],section[aria-label="Para qué sirve"]{backgr
     });
   }
 
-  /* ── Navidad 2026: productos sugeridos para regalar/decorar ── */
-  var XMAS_IDS = {
-    p01:1, p03:1, p04:1, p05:1, p06:1, p07:1, p17:1,
-    t02:1,
-    a17:1, a18:1, a20:1, a21:1, a22:1, a23:1, a25:1, a35:1, a36:1, a39:1, a42:1,
-    f20:1, f21:1, f22:1, f23:1, f25:1, f26:1, f27:1, f28:1, f31:1, f32:1, f33:1,
-    sb01:1, sb06:1, sb07:1, sb08:1, sb09:1, sb11:1, sb18:1
-  };
-
   function getFilteredProducts() {
-    var hasBudget = catalogState.min != null || catalogState.max != null;
-    var list = PRODUCTS.filter(function(p) {
+    return PRODUCTS.filter(function(p) {
       if (catalogState.onlyLiked && !isLiked(p.id)) return false;
-      if (catalogState.cat === 'navidad') {
-        if (p.cat !== 'navidad' && !XMAS_IDS[p.id]) return false;
-        if (hasBudget && !p.price) return false;
-      } else if (catalogState.cat !== 'all' && p.cat !== catalogState.cat) return false;
+      if (catalogState.cat !== 'all' && p.cat !== catalogState.cat) return false;
       if (catalogState.min != null && p.price < catalogState.min) return false;
       if (catalogState.max != null && p.price > catalogState.max) return false;
       if (catalogState.query && !fuzzyMatch(p.name, catalogState.query)) return false;
       return true;
     });
-    if (catalogState.cat === 'navidad') {
-      /* Productos propios de Navidad primero, luego los sugeridos */
-      var own = list.filter(function(p) { return p.cat === 'navidad'; });
-      var rest = list.filter(function(p) { return p.cat !== 'navidad'; });
-      list = own.concat(rest);
-    }
-    return list;
   }
 
   function renderCatalog() {
@@ -1766,7 +1745,6 @@ section[aria-label="Próximamente"],section[aria-label="Para qué sirve"]{backgr
         '<div class="pp-prod-img" onclick="ppOpenLightbox(\'' + prod.id + '\')">' +
           '<img src="' + escHTML(prod.img) + '" alt="' + escHTML(prod.name) + '" loading="lazy" decoding="async" onerror="this.parentNode.innerHTML=\'<div class=pp-prod-ph>' + prod.emoji + '</div>\'">' +
           '<span class="pp-prod-badge pp-badge-' + escHTML(prod.cat) + '">' + catLabel(prod.cat) + '</span>' +
-          (XMAS_IDS[prod.id] && prod.cat !== 'navidad' ? '<span class="pp-prod-gift">🎄 Navidad</span>' : '') +
           '<button class="pp-prod-like' + (isLiked(prod.id) ? ' liked' : '') + '" onclick="event.stopPropagation();ppToggleLike(\'' + prod.id + '\',this)" aria-label="Me gusta ' + escHTML(prod.name) + '">' +
             '<img src="assets/like-icon.jpg" alt="">' +
           '</button>' +
