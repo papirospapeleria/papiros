@@ -133,7 +133,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--ye);outline-off
   <div class="kit" data-kit></div>
   <div class="grid" id="doors"></div>
   <div class="dlg" id="detalle" hidden aria-live="polite"></div>
-  <p class="note">Descuento válido solo en la fecha de la puerta, en la tienda (Av 19 #154-55, Usaquén) y con la compra de un kit de novenas. Hasta agotar existencias.</p>
+  <p class="note">Descuento válido solo en la fecha de la puerta, en la tienda (Av 19 #154-55, Usaquén) o en Rappi, y con la compra de un kit de novenas en la misma factura. No acumulable con otras promociones. Unidades limitadas, hasta agotar existencias. <a class="tyclink" href="#tyc">Aplican términos y condiciones</a>.</p>
  </div>
 </section>
 
@@ -185,27 +185,82 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--ye);outline-off
      <div><h3>¡Raspa el Novenazo!</h3><p>Todos los Picto con pulgar arriba = kit de novenas gratis</p></div>
     </div>
     <div class="cells" id="cells"></div>
-    <div class="tfoot"><span id="serial">Tarjetón N.º ----</span><span>Válido hasta el 24 dic 2026 · Papiros Papelería</span></div>
+    <div class="tfoot"><span id="serial">Tarjetón N.º ----</span><span>Válido solo el día de tu compra · Papiros Papelería</span></div>
    </div>
    <div class="res wait" id="res" aria-live="polite">Ingresa el código de tu tarjetón para empezar a raspar.</div>
   </div>
   <div class="side">
    <img class="hpicto" src="picto-navidad.png" alt="">
    <h2>Si sale un Picto triste, no hay premio</h2>
-   <p>Por compras desde $50.000 en Papiros recibes un código. Con él juegas una sola vez: si todas las casillas muestran a Picto con el pulgar arriba, te llevas un kit de novenas.</p>
+   <p>Por compras desde $50.000 (IVA incluido) en la tienda o en Rappi recibes un código, válido solo ese día. Con él juegas una sola vez: si todas las casillas muestran a Picto con el pulgar arriba, te llevas un kit de novenas.</p>
    <form class="gate" id="gate" autocomplete="off">
     <div class="row"><label>Código del tarjetón<input id="gCode" placeholder="Ej. NZ-A7K2P" required maxlength="12" autocapitalize="characters"></label><label>Tu celular<input id="gTel" inputmode="tel" placeholder="300 123 4567" required maxlength="15"></label></div>
-    <label class="acc"><input type="checkbox" id="gOk" required> Acepto las reglas del juego: un solo intento por persona y por código.</label>
+    <label class="acc"><input type="checkbox" id="gOk" required> <span>Acepto los <a class="tyclink" href="#tyc">términos y condiciones</a>: un solo intento por persona y por código.</span></label>
     <button class="cbtn" type="submit" id="gBtn">Jugar mi tarjetón</button>
     <div class="msg" id="gMsg" aria-live="polite"></div>
    </form>
    <div class="kit" data-kit></div>
    <ol class="rules">
-    <li>Un código por compra igual o superior a $50.000, entregado en caja.</li>
+    <li>Un código por factura o pedido de Rappi de $50.000 o más (IVA incluido).</li>
     <li>Cada código y cada participante juegan una sola vez. Volver a ingresar el mismo código muestra el mismo resultado.</li>
-    <li>Si ganas, avisa por WhatsApp desde el botón que aparece y reclama el premio en la tienda (Av 19 #154-55, Usaquén) con el código ganador y el celular con el que jugaste, hasta el 24 de diciembre de 2026.</li>
+    <li>El código vale solo el día en que lo recibes. Si ganas, avisa por WhatsApp desde el botón que aparece y reclama el premio ese mismo día en la tienda (Av 19 #154-55, Usaquén), con el código, el celular con el que jugaste y tu factura o comprobante de Rappi.</li>
+    <li>Premios limitados, hasta agotar existencias. <a class="tyclink" href="#tyc">Aplican términos y condiciones</a>.</li>
    </ol>
   </div>
+ </div>
+</section>
+<style>
+.tyclink{color:var(--or);font-weight:800}
+.tyc{max-width:860px}
+.tyc h2{font-size:clamp(30px,4.5vw,44px)}
+.tyc .lead{color:var(--mut);margin:8px 0 24px}
+.tyc h3{font-size:22px;margin:26px 0 8px;color:var(--red)}
+.tyc ol,.tyc ul{padding-left:22px;margin:0}
+.tyc li{margin-bottom:8px}
+.tyc .tycback{display:inline-block;margin-top:28px}
+</style>
+<section class="view band" id="tyc" hidden>
+ <div class="wrap tyc">
+  <h2>Términos y condiciones de El Novenazo</h2>
+  <p class="lead">Campaña navideña de Papiros Papelería, vigente del 16 al 24 de diciembre de 2026, en la tienda física y en Rappi. Al participar aceptas estas condiciones.</p>
+
+  <h3>1. Organizador</h3>
+  <ul><li>Papiros Papelería, Av 19 #154-55, Usaquén, Bogotá D.C. WhatsApp 318 868 2376 · papirospapeleria@gmail.com.</li>
+  <li>La campaña aplica para compras en la tienda física de Papiros y en Papiros en Rappi. No aplica en DiDi Food ni en otros canales.</li>
+  <li>Pueden participar personas de cualquier edad.</li></ul>
+
+  <h3>2. Calendario de novenas: descuentos del día</h3>
+  <ol>
+   <li>Cada noche, del 16 al 24 de diciembre de 2026, se habilita un descuento en un producto específico, que se muestra al abrir la puerta de ese día.</li>
+   <li>El descuento es válido solo el día de su puerta y solo con la compra, en la misma factura, de un kit de novenas.</li>
+   <li>El descuento aplica por cada unidad del producto del día incluida en la misma factura. Por ejemplo, si compras 3 unidades junto con tu kit, las 3 tienen descuento.</li>
+   <li>Unidades limitadas, sujetas a disponibilidad en tienda y en Rappi, hasta agotar existencias. Si el producto del día se agota, el descuento deja de aplicar y no se reemplaza por otro producto.</li>
+   <li>El descuento se calcula sobre el precio de lista y no es acumulable con otras promociones o descuentos.</li>
+   <li>Las fotos de los productos son de referencia; colores y presentaciones pueden variar.</li>
+  </ol>
+
+  <h3>3. Raspa y gana</h3>
+  <ol>
+   <li>Por cada compra igual o superior a $50.000, IVA incluido, sobre el valor total de una sola factura o pedido de Rappi, el cliente recibe un (1) código para jugar. No se suman facturas ni pedidos.</li>
+   <li>Los códigos se entregan del 16 al 24 de diciembre de 2026. Cada código es válido solo el mismo día en que se entrega: ese día se juega y, si gana, ese mismo día se reclama el premio.</li>
+   <li>Cada código se juega una sola vez y cada persona (celular) participa una sola vez en el raspa y gana.</li>
+   <li>El resultado de cada código está definido desde su emisión; raspar varias veces o volver a ingresar el mismo código no cambia el resultado.</li>
+   <li>Se gana solo si todas las casillas muestran a Picto con el pulgar arriba. Basta un Picto triste para no ganar.</li>
+   <li>El premio es un kit de novenas: libro Novena de Aguinaldos, maracas y pandereta. Premios limitados, sujetos a disponibilidad en tienda, hasta agotar existencias.</li>
+   <li>El premio no es canjeable por dinero ni por otros productos, y no es transferible.</li>
+   <li>Para reclamarlo, el ganador debe presentarse en la tienda el mismo día en que recibió el código, con el código ganador, el celular con el que jugó y el comprobante de la compra: la factura física o el comprobante del pedido en Rappi. Si no se reclama ese día, el premio se pierde.</li>
+   <li>Papiros verifica cada código en su sistema. No se entregan premios por códigos alterados, inventados, ya cobrados o que no coincidan con el celular registrado.</li>
+  </ol>
+
+  <h3>4. Datos personales</h3>
+  <ul><li>El número de celular se usa solo para verificar y entregar el premio y para contactar al ganador. Papiros no lo usa con fines publicitarios ni lo comparte con terceros, conforme a la Ley 1581 de 2012 de protección de datos personales.</li>
+  <li>Puedes pedir que eliminemos tus datos escribiendo a papirospapeleria@gmail.com.</li></ul>
+
+  <h3>5. Otras condiciones</h3>
+  <ul><li>Papiros puede anular participaciones en caso de fraude, uso indebido o fallas técnicas, y modificar o terminar la campaña avisando en este mismo sitio.</li>
+  <li>Cualquier duda o reclamo se atiende en la tienda o por WhatsApp al 318 868 2376.</li></ul>
+
+  <a class="cbtn tycback" href="#calendario" style="text-decoration:none">Volver al Novenazo</a>
  </div>
 </section>
 </main>
@@ -230,7 +285,7 @@ const ls={get(k,f){try{return JSON.parse(localStorage.getItem(k))??f}catch(e){re
 /* pestañas */
 const show=v=>{document.querySelectorAll('.view').forEach(x=>x.hidden=x.id!==v);document.querySelectorAll('.tabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===v));if(v==='raspa')fitAll()};
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{location.hash=b.dataset.v});
-const route=()=>show(location.hash==='#raspa'?'raspa':'calendario');
+const route=()=>{const h=location.hash.slice(1);show(['raspa','tyc'].includes(h)?h:'calendario');if(h==='tyc')scrollTo(0,0)};
 addEventListener('hashchange',route);
 
 /* calendario: solo se abren las puertas cuya fecha ya llegó */
@@ -308,7 +363,7 @@ $('#gate').onsubmit=async e=>{
  m.style.color='';
  if(!/^NZ-[A-Z0-9]{5}$/.test(c)){m.textContent='Revisa el código: tiene la forma NZ-XXXXX y está impreso en tu tarjetón.';return}
  if(t.length<7){m.textContent='Escribe un número de celular válido.';return}
- if(!$('#gOk').checked){m.textContent='Acepta las reglas del juego para continuar.';return}
+ if(!$('#gOk').checked){m.textContent='Acepta los términos y condiciones para continuar.';return}
  const usados=ls.get('novenazo-pub-tels',[]);
  if(usados.includes(t)){m.textContent='Este celular ya participó. Solo se juega una vez por persona.';return}
  enviando=true;btn.disabled=true;btn.textContent='Verificando tu código…';m.textContent='';
